@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Virtual | Catálogo Minimalista</title>
+    <meta name="description" content="Biblioteca virtual minimalista con catálogo de libros digitales">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <i class="fas fa-book-open"></i>
+                <span>Biblioteca Virtual</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-section="home">Inicio</a>
+                <a href="#" class="nav-link" data-section="catalog">Catálogo</a>
+                <a href="#" class="nav-link" data-section="about">Acerca</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Descubre tu próxima lectura</h1>
+                <p class="hero-subtitle">Una colección cuidadosamente seleccionada de libros para explorar</p>
+                <button class="hero-cta" onclick="showSection('catalog')">
+                    Explorar Catálogo
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <div class="catalog-header">
+                    <h2 class="section-title">Catálogo de Libros</h2>
+                    
+                    <!-- Search and Filters -->
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar por título, autor o género...">
+                        </div>
+                        
+                        <div class="filters">
+                            <select id="genreFilter" class="filter-select">
+                                <option value="">Todos los géneros</option>
+                            </select>
+                            <select id="sortFilter" class="filter-select">
+                                <option value="title">Ordenar por título</option>
+                                <option value="author">Ordenar por autor</option>
+                                <option value="year">Ordenar por año</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Grid -->
+                <div class="books-grid" id="booksGrid">
+                    <!-- Books will be loaded here -->
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No se encontraron resultados</h3>
+                    <p>Intenta con otros términos de búsqueda o filtros</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <h2 class="section-title">Acerca de la Biblioteca</h2>
+                    <div class="about-text">
+                        <p>Nuestra biblioteca virtual ofrece una experiencia de navegación minimalista y elegante para descubrir nuevos libros. Con un diseño limpio y funcionalidades intuitivas, puedes explorar fácilmente nuestro catálogo de títulos cuidadosamente seleccionados.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-search"></i>
+                                <h3>Búsqueda Inteligente</h3>
+                                <p>Encuentra libros por título, autor o género en tiempo real</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-filter"></i>
+                                <h3>Filtros Avanzados</h3>
+                                <p>Organiza y filtra el catálogo según tus preferencias</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-mobile-alt"></i>
+                                <h3>Diseño Responsivo</h3>
+                                <p>Disfruta de la experiencia en cualquier dispositivo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Book Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Book details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Biblioteca Virtual. Diseñado con ❤️ para los amantes de la lectura.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
